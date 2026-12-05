@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Banknote, ClipboardList, PhoneCall } from "lucide-react";
 import { img } from "@/lib/data";
 import Reveal from "./Reveal";
+import SellNetwork from "./SellNetwork";
 
 const STEPS = [
   { Icon: ClipboardList, title: "Share Details", text: "Tell us about your car or bike and upload a few photos." },
@@ -25,7 +26,9 @@ export default function SellSection() {
       </div>
 
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-28">
-        <div className="hidden lg:block" />
+        <Reveal from="left" className="order-last flex items-center px-12 sm:px-16 lg:order-none lg:px-0">
+          <SellNetwork />
+        </Reveal>
         <Reveal from="right">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-brand">Sell your vehicle</p>
           <h2 className="font-display text-3xl font-extrabold uppercase italic leading-tight sm:text-4xl lg:text-5xl">

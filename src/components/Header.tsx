@@ -17,6 +17,7 @@ import {
   Info,
   Mail,
   Menu,
+  Newspaper,
   Phone,
   ShieldCheck,
   Tag,
@@ -119,6 +120,7 @@ const NAV: NavEntry[] = [
         items: [
           { label: "About Us", desc: "Who we are and how we inspect every vehicle.", href: "/about", icon: Info },
           { label: "Why Motoryn", desc: "Verified papers, fair prices, no surprises.", href: "/about#why", icon: ShieldCheck },
+          { label: "Blog", desc: "Buying guides, selling tips and care advice.", href: "/blog", icon: Newspaper },
         ],
       },
       {
@@ -378,7 +380,9 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={() => setMobileGroup(mobileGroup === n.label ? null : n.label)}
-                  className="flex w-full items-center justify-between px-2 py-3.5 text-base font-semibold text-white/85"
+                  className={`flex w-full items-center justify-between px-2 py-3.5 text-base font-semibold ${
+                    isCurrent(n) ? "text-brand" : "text-white/85"
+                  }`}
                 >
                   {n.label}
                   <ChevronDown
@@ -413,7 +417,9 @@ export default function Header() {
                 key={n.href}
                 href={n.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-line px-2 py-3.5 text-base font-semibold text-white/85 hover:text-brand"
+                className={`border-b border-line px-2 py-3.5 text-base font-semibold hover:text-brand ${
+                  isCurrent(n) ? "text-brand" : "text-white/85"
+                }`}
               >
                 {n.label}
               </Link>

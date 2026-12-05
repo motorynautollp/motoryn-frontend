@@ -46,17 +46,17 @@ export default function Hero() {
             </span>
           </h1>
           <p
-            className="animate-fade-up mt-6 max-w-2xl text-justify text-sm leading-relaxed text-white/70 [text-align-last:left] sm:text-base"
+            className="animate-fade-up mt-6 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-justify sm:text-base sm:[text-align-last:left]"
             style={d(500)}
           >
             Motoryn is your destination for quality pre-owned cars and bikes, plus a handpicked collection of premium
             and luxury machines, with transparent details and a team that helps you every step of the way.
           </p>
 
-          <div className="animate-fade-up mt-8 flex flex-wrap gap-4" style={d(650)}>
+          <div className="animate-fade-up mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap" style={d(650)}>
             <Link
               href="/used-cars"
-              className="skew-btn btn-shine btn-glow group inline-flex bg-brand px-8 py-4 font-display font-bold uppercase italic tracking-wider text-white hover:bg-brand-hover"
+              className="skew-btn btn-shine btn-glow group flex w-full justify-center bg-brand px-8 py-4 font-display font-bold uppercase italic tracking-wider text-white hover:bg-brand-hover sm:inline-flex sm:w-auto"
             >
               <span className="flex items-center gap-2">
                 Explore Cars <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -64,7 +64,7 @@ export default function Hero() {
             </Link>
             <Link
               href="/used-bikes"
-              className="skew-btn btn-shine group inline-flex border-2 border-white px-8 py-4 font-display font-bold uppercase italic tracking-wider text-white transition-colors hover:bg-white hover:text-black"
+              className="skew-btn btn-shine group flex w-full justify-center border-2 border-white px-8 py-4 font-display font-bold uppercase italic tracking-wider text-white transition-colors hover:bg-white hover:text-black sm:inline-flex sm:w-auto"
             >
               <span className="flex items-center gap-2">
                 Explore Bikes <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

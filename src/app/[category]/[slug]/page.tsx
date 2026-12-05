@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Calendar, ChevronRight, ClipboardCheck, Cog, Fuel, Gauge, MapPin, User, Zap } from "lucide-react";
+import { Calendar, ClipboardCheck, Cog, Fuel, Gauge, MapPin, MessageCircle, Phone, User, Zap } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFab from "@/components/WhatsAppFab";
@@ -10,6 +10,7 @@ import Gallery from "@/components/detail/Gallery";
 import EnquiryPanel from "@/components/detail/EnquiryPanel";
 import {
   ALL_VEHICLES,
+  CONTACT,
   categoryPath,
   findVehicle,
   formatKm,
@@ -20,13 +21,6 @@ import {
 } from "@/lib/data";
 
 type Params = { category: string; slug: string };
-
-const CATEGORY_LABEL: Record<string, string> = {
-  "used-cars": "Used Cars",
-  "used-bikes": "Used Bikes",
-  "premium-cars": "Premium Cars",
-  "premium-bikes": "Premium Bikes",
-};
 
 // Only real vehicles get a page; anything else is a 404
 export const dynamicParams = false;
@@ -104,19 +98,6 @@ export default async function VehicleDetailPage({ params }: { params: Promise<Pa
       <Header />
       <main className="pt-18">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-          {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-white/55">
-            <Link href="/" className="hover:text-white">
-              Home
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <Link href={`/${category}`} className="hover:text-white">
-              {CATEGORY_LABEL[category]}
-            </Link>
-            <ChevronRight className="h-3.5 w-3.5" />
-            <span className="text-white">{title}</span>
-          </nav>
-
           <div className="grid gap-8 lg:grid-cols-[1fr_380px] lg:gap-10">
             {/* Left: gallery + details */}
             <div className="min-w-0 space-y-10">
@@ -165,7 +146,7 @@ export default async function VehicleDetailPage({ params }: { params: Promise<Pa
             </div>
 
             {/* Right: price + enquiry (sticky on desktop) */}
-            <aside className="lg:sticky lg:top-24 lg:self-start">
+            <aside id="enquire" className="scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
               <div className="mb-5 hidden border border-line bg-surface p-5 lg:block">
                 <p className="text-[11px] uppercase tracking-wider text-muted">Asking Price</p>
                 <p className="font-display text-4xl font-black italic">{price}</p>
@@ -198,7 +179,31 @@ export default async function VehicleDetailPage({ params }: { params: Promise<Pa
         )}
       </main>
       <Footer />
-      <WhatsAppFab />
+      {/* keeps the footer clear of the bottom bar on phones */}
+      <div aria-hidden className="h-[68px] lg:hidden" />
+      {/* Phones: price + quick actions always within reach */}
+      <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-white/10 bg-black/95 px-4 py-3 backdrop-blur lg:hidden">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[11px] uppercase tracking-wider text-white/50">{v.brand} {v.model}</p>
+          <p className="font-display text-lg font-extrabold italic leading-tight">{price}</p>
+        </div>
+        <a href={CONTACT.phoneHref} aria-label="Call now" className="flex h-11 w-11 items-center justify-center bg-brand">
+          <Phone className="h-5 w-5" />
+        </a>
+        <a
+          href={`${CONTACT.whatsapp}?text=${encodeURIComponent(`Hi Motoryn, I'm interested in the ${title} (${price}).`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          className="flex h-11 w-11 items-center justify-center bg-[#25D366]"
+        >
+          <MessageCircle className="h-5 w-5" />
+        </a>
+        <a href="#enquire" className="flex h-11 items-center border-2 border-white px-4 text-sm font-semibold">
+          Enquire
+        </a>
+      </div>
+      <WhatsAppFab hideOnMobile />
     </>
   );
 }

@@ -38,6 +38,7 @@ export const NAV_LINKS = [
   { label: "Premium Bikes", href: "/premium-bikes" },
   { label: "Sell Your Vehicle", href: "/sell-your-vehicle" },
   { label: "About Us", href: "/about" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact Us", href: "/contact" },
 ];
 

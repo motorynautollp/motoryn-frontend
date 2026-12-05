@@ -267,9 +267,39 @@ select option:checked {
   color: #fff;
 }
 
-/* Paragraphs: justified with the last line on the left, site-wide.
-   Centred or right-aligned text (headings blocks, CTAs, empty states) keeps its alignment. */
-p:not(:where(.text-center, .text-center *, .text-right, .text-right *)) {
-  text-align: justify;
-  text-align-last: left;
+/* Paragraphs: justified with the last line on the left, from tablet width up.
+   On phones the lines are too short for justify (it leaves big gaps between words),
+   so they stay left-aligned. Centred or right-aligned text keeps its alignment. */
+@media (min-width: 640px) {
+  /* small print in narrow cards (text-sm / text-xs) stays left-aligned: justify leaves gaps there */
+  p:not(:where(.text-center, .text-center *, .text-right, .text-right *, .text-sm, .text-sm *, .text-xs, .text-xs *)) {
+    text-align: justify;
+    text-align-last: left;
+    /* split long words at line ends so narrow cards don't get big word gaps */
+    hyphens: auto;
+    hyphenate-limit-chars: 8 4 4;
+  }
 }
+
+/* Never let off-screen pieces (slide-in animations, glows, drawers) widen the page on phones.
+   "clip" (not "hidden") keeps position: sticky working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Sell section illustration */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes dash-flow {
+  to { stroke-dashoffset: -2.8; }
+}
+@keyframes ring-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(227, 27, 35, 0.25); }
+  50% { box-shadow: 0 0 0 14px rgba(227, 27, 35, 0); }
+}
+.animate-float-y { animation: float-y 4s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+.animate-dash-flow { animation: dash-flow 1.2s linear infinite; }
+.animate-ring-pulse { animation: ring-pulse 3s ease-in-out infinite; }

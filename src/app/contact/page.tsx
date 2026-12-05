@@ -58,20 +58,20 @@ export default function ContactPage() {
           </Reveal>
 
           {/* Quick channels */}
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-4">
             {CHANNELS.map(({ Icon, title, value, href, cta, external }, i) => (
               <Reveal key={title} delay={i * 90}>
                 <a
                   href={href}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group flex h-full flex-col border border-white/10 bg-black p-6 transition-colors hover:border-brand"
+                  className="group flex h-full flex-col border border-white/10 bg-black p-4 transition-colors hover:border-brand sm:p-6"
                 >
                   <span className="flex h-11 w-11 items-center justify-center bg-brand/15 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-white/50">{title}</p>
-                  <p className="mt-1 flex-1 font-semibold">{value}</p>
-                  <span className="mt-4 text-xs font-semibold uppercase tracking-wider text-brand group-hover:text-white">
+                  <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-white/50 sm:mt-5">{title}</p>
+                  <p className="mt-1 flex-1 break-words text-sm font-semibold sm:text-base">{value}</p>
+                  <span className="mt-3 text-[11px] font-semibold uppercase tracking-wider text-brand group-hover:text-white sm:mt-4 sm:text-xs">
                     {cta} →
                   </span>
                 </a>
@@ -85,7 +85,7 @@ export default function ContactPage() {
               <ContactForm />
             </Reveal>
 
-            <Reveal from="right" className="flex h-full flex-col gap-6">
+            <Reveal from="right" className="grid h-full gap-6 md:grid-cols-2 lg:flex lg:flex-col">
               <div className="border border-white/10 bg-black p-6">
                 <h2 className="flex items-center gap-2 font-display text-lg font-bold uppercase italic">
                   <Clock className="h-5 w-5 text-brand" /> Showroom hours

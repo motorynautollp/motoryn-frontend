@@ -31,14 +31,14 @@ export default function FeaturedVehicles() {
             <SectionHeading eyebrow="Fresh arrivals" title="Featured" accent="Vehicles" />
           </Reveal>
           <Reveal from="right" delay={150}>
-            <div className="flex flex-wrap gap-2" role="tablist">
+            <div className="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap" role="tablist">
               {FILTERS.map((f) => (
                 <button
                   key={f.key}
                   role="tab"
                   aria-selected={filter === f.key}
                   onClick={() => setFilter(f.key)}
-                  className={`btn-shine border px-5 py-2 text-sm font-semibold uppercase tracking-wider transition-all duration-300 ${
+                  className={`btn-shine border px-2 py-2 text-xs font-semibold uppercase tracking-wider transition-all duration-300 sm:px-5 sm:text-sm ${
                     filter === f.key
                       ? "border-brand bg-brand text-white"
                       : "border-line text-white/70 hover:-translate-y-0.5 hover:border-white/40 hover:text-white"

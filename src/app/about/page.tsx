@@ -43,7 +43,7 @@ export default function AboutPage() {
       <Header />
       <main className="pt-18">
         {/* Intro */}
-        <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-20">
+        <section className="mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-7xl content-center items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-20">
           <Reveal from="left">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-brand">About Motoryn</p>
             <h1 className="font-display text-4xl font-black uppercase italic leading-[1.02] sm:text-5xl lg:text-6xl">

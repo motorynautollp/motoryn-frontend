@@ -133,7 +133,7 @@ export default function ListingBrowser({ items, noun }: { items: Vehicle[]; noun
                       role="tab"
                       aria-selected={on}
                       onClick={() => pickTab(t.types, t.segments)}
-                      className={`flex flex-1 items-center justify-center gap-2 whitespace-nowrap border px-4 py-2.5 text-sm font-semibold uppercase tracking-wider transition-colors ${
+                      className={`flex flex-1 items-center justify-center gap-2 whitespace-nowrap border px-3 py-2.5 text-xs font-semibold uppercase tracking-wide transition-colors xl:px-4 xl:text-sm xl:tracking-wider ${
                         on ? "border-brand bg-brand text-white" : "border-line bg-surface text-white/70 hover:border-white/40 hover:text-white"
                       }`}
                     >
