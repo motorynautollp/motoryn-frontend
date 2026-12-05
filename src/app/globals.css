@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Motoryn brand tokens — black base, white type, racing red accent (from logo) */
+/* Motoryn brand tokens: black base, white type, racing red accent (from logo) */
 :root {
   --background: #000000;
   --foreground: #ffffff;
@@ -47,11 +47,9 @@ body {
   transform: skewX(-30deg);
 }
 
+/* Buttons: sharp rectangle, 90° corners */
 .skew-btn {
-  transform: skewX(-12deg);
-}
-.skew-btn > * {
-  transform: skewX(12deg);
+  border-radius: 0;
 }
 
 /* Hide native select arrow styles in dark UI */

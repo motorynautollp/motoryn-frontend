@@ -30,9 +30,9 @@ export default function Footer() {
       <div className="h-1 w-full bg-gradient-to-r from-brand via-brand to-transparent" />
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:px-8">
         <div>
-          <Image src="/motoryn-logo-crop.png" alt="Motoryn" width={810} height={262} className="h-14 w-auto" />
+          <Image src="/motoryn-logo-transparent.png" alt="Motoryn" width={810} height={262} className="h-14 w-auto" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
-            Used cars, used bikes and premium luxury vehicles — find your perfect drive and discover your perfect ride.
+            Used cars, used bikes and premium luxury vehicles. Find your perfect drive and discover your perfect ride.
           </p>
           <div className="mt-6 flex gap-3">
             {SOCIALS.map((s) => (

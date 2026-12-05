@@ -13,8 +13,8 @@ const saira = Saira({
 export const metadata: Metadata = {
   title: "Motoryn | Used & Premium Cars and Bikes",
   description:
-    "Motoryn — find your perfect drive and discover your perfect ride. Browse quality pre-owned cars, bikes, and premium luxury vehicles.",
-  icons: { icon: "/motoryn-logo-crop.png" },
+    "Motoryn: find your perfect drive and discover your perfect ride. Browse quality pre-owned cars, bikes, and premium luxury vehicles.",
+  icons: { icon: "/motoryn-logo-transparent.png" },
 };
 
 export default function RootLayout({

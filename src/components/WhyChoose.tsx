@@ -3,10 +3,10 @@ import SectionHeading from "./SectionHeading";
 
 const REASONS = [
   { Icon: BadgeCheck, title: "Quality Listings", text: "Every vehicle is reviewed before it goes live, so you only browse machines worth your time." },
-  { Icon: Layers, title: "Wide Range", text: "Hatchbacks to SUVs, commuters to cruisers — a broad inventory of cars and bikes in one place." },
+  { Icon: Layers, title: "Wide Range", text: "Hatchbacks to SUVs, commuters to cruisers. A broad inventory of cars and bikes in one place." },
   { Icon: Crown, title: "Premium Collections", text: "A curated line-up of luxury cars and superbikes, presented the way they deserve." },
-  { Icon: FileSearch, title: "Transparent Information", text: "Clear details on year, kilometres, ownership and registration — no surprises later." },
-  { Icon: MessageCircle, title: "Easy Enquiry", text: "Enquire in seconds via form, WhatsApp or a direct call — whatever suits you." },
+  { Icon: FileSearch, title: "Transparent Information", text: "Clear details on year, kilometres, ownership and registration, with no surprises later." },
+  { Icon: MessageCircle, title: "Easy Enquiry", text: "Enquire in seconds via form, WhatsApp or a direct call, whatever suits you." },
   { Icon: Headphones, title: "Customer-Focused Help", text: "Our team guides you from first look to final paperwork, before and after the sale." },
 ];
 
@@ -18,7 +18,7 @@ export default function WhyChoose() {
         eyebrow="Why Motoryn"
         title="Why Choose"
         accent="Motoryn?"
-        subtitle="A dealership experience built on trust, choice and clarity — for every kind of driver and rider."
+        subtitle="A dealership experience built on trust, choice and clarity, for every kind of driver and rider."
       />
 
       <div className="mt-14 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">

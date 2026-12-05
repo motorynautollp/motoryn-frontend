@@ -16,7 +16,7 @@ export default function CallToAction() {
             Your Next Machine <span className="text-brand">Is Waiting</span>
           </h2>
           <p className="mt-5 text-white/70">
-            Browse our latest inventory, send an enquiry, or talk to our team directly — we&apos;re here to help you find the
+            Browse our latest inventory, send an enquiry, or talk to our team directly. We&apos;re here to help you find the
             right drive or ride.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">

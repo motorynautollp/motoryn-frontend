@@ -10,7 +10,7 @@ export default function Categories() {
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <SectionHeading eyebrow="Browse by category" title="Choose Your" accent="Machine" />
         <p className="max-w-sm text-muted">
-          From everyday commuters to head-turning supercars — explore four collections built around how you drive.
+          From everyday commuters to head-turning supercars, explore four collections built around how you drive.
         </p>
       </div>
 

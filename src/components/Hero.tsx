@@ -1,14 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import HeroSearch from "./HeroSearch";
 import { img } from "@/lib/data";
-
-const STATS = [
-  { value: "250+", label: "Vehicles Listed" },
-  { value: "1,200+", label: "Happy Customers" },
-  { value: "40+", label: "Premium Brands" },
-];
 
 export default function Hero() {
   return (
@@ -41,7 +34,7 @@ export default function Hero() {
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
             Motoryn is your destination for quality pre-owned cars and bikes, plus a handpicked collection of premium
-            and luxury machines — with transparent details and a team that helps you every step of the way.
+            and luxury machines, with transparent details and a team that helps you every step of the way.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
@@ -63,19 +56,6 @@ export default function Hero() {
             </Link>
           </div>
         </div>
-
-        <div className="mt-12">
-          <HeroSearch />
-        </div>
-
-        <dl className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-line pt-8">
-          {STATS.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse">
-              <dt className="mt-1 text-xs uppercase tracking-wider text-muted">{s.label}</dt>
-              <dd className="font-display text-2xl font-extrabold italic sm:text-3xl">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );
