@@ -1,0 +1,66 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import SectionHeading from "./SectionHeading";
+import VehicleCard from "./VehicleCard";
+import { FEATURED } from "@/lib/data";
+
+const FILTERS = [
+  { key: "all", label: "All" },
+  { key: "car", label: "Cars" },
+  { key: "bike", label: "Bikes" },
+  { key: "premium", label: "Premium" },
+] as const;
+
+type FilterKey = (typeof FILTERS)[number]["key"];
+
+export default function FeaturedVehicles() {
+  const [filter, setFilter] = useState<FilterKey>("all");
+  const list = FEATURED.filter((v) =>
+    filter === "all" ? true : filter === "premium" ? v.segment === "premium" : v.type === filter,
+  );
+
+  return (
+    <section className="border-y border-line bg-surface/40">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <SectionHeading eyebrow="Fresh arrivals" title="Featured" accent="Vehicles" />
+          <div className="flex flex-wrap gap-2" role="tablist">
+            {FILTERS.map((f) => (
+              <button
+                key={f.key}
+                role="tab"
+                aria-selected={filter === f.key}
+                onClick={() => setFilter(f.key)}
+                className={`border px-5 py-2 text-sm font-semibold uppercase tracking-wider transition-colors ${
+                  filter === f.key
+                    ? "border-brand bg-brand text-white"
+                    : "border-line text-white/70 hover:border-white/40 hover:text-white"
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((v) => (
+            <VehicleCard key={v.id} v={v} />
+          ))}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/used-cars"
+            className="group inline-flex items-center gap-2 border-2 border-white px-8 py-3.5 font-display font-bold uppercase italic tracking-wider transition-colors hover:bg-white hover:text-black"
+          >
+            View All Vehicles <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
