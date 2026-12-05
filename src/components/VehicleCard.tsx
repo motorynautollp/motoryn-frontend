@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Calendar, Cog, Fuel, Gauge, MapPin, User, Zap } from "lucide-react";
+import { Calendar, ClipboardCheck, Cog, Fuel, Gauge, MapPin, User, Zap } from "lucide-react";
 import { formatKm, formatPrice, type Vehicle } from "@/lib/data";
 
-export default function VehicleCard({ v }: { v: Vehicle }) {
+/** `detailed` adds ownership, registration year and a short description (used on listing pages). */
+export default function VehicleCard({ v, detailed = false }: { v: Vehicle; detailed?: boolean }) {
   const href = `/${v.segment}-${v.type === "car" ? "cars" : "bikes"}/${v.slug}`;
   const specs =
     v.type === "car"
@@ -12,12 +13,21 @@ export default function VehicleCard({ v }: { v: Vehicle }) {
           { Icon: Gauge, label: formatKm(v.km) },
           { Icon: Fuel, label: v.fuel },
           { Icon: Cog, label: v.transmission },
+          ...(detailed
+            ? [
+                { Icon: User, label: v.ownership },
+                { Icon: ClipboardCheck, label: v.regYear ? `Reg. ${v.regYear}` : "Registered" },
+              ]
+            : []),
         ]
       : [
           { Icon: Calendar, label: String(v.year) },
           { Icon: Gauge, label: formatKm(v.km) },
-          { Icon: Zap, label: `${v.engineCc} cc` },
+          { Icon: Zap, label: v.engineCc ? `${v.engineCc} cc` : "Electric" },
           { Icon: User, label: v.ownership },
+          ...(detailed
+            ? [{ Icon: ClipboardCheck, label: v.regYear ? `Reg. ${v.regYear}` : "Registered" }]
+            : []),
         ];
 
   return (
@@ -59,7 +69,11 @@ export default function VehicleCard({ v }: { v: Vehicle }) {
           ))}
         </ul>
 
-        <div className="mt-5 flex items-end justify-between gap-3">
+        {detailed && v.description && (
+          <p className="mt-4 line-clamp-2 text-sm leading-relaxed text-muted">{v.description}</p>
+        )}
+
+        <div className="mt-auto flex items-end justify-between gap-3 pt-5">
           <div>
             <p className="text-[11px] uppercase tracking-wider text-muted">Asking Price</p>
             <p className="font-display text-2xl font-extrabold italic">{formatPrice(v.price)}</p>

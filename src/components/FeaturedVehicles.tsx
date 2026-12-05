@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import VehicleCard from "./VehicleCard";
+import Reveal from "./Reveal";
 import { FEATURED } from "@/lib/data";
 
 const FILTERS = [
@@ -26,40 +27,50 @@ export default function FeaturedVehicles() {
     <section className="border-y border-line bg-surface/40">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading eyebrow="Fresh arrivals" title="Featured" accent="Vehicles" />
-          <div className="flex flex-wrap gap-2" role="tablist">
-            {FILTERS.map((f) => (
-              <button
-                key={f.key}
-                role="tab"
-                aria-selected={filter === f.key}
-                onClick={() => setFilter(f.key)}
-                className={`border px-5 py-2 text-sm font-semibold uppercase tracking-wider transition-colors ${
-                  filter === f.key
-                    ? "border-brand bg-brand text-white"
-                    : "border-line text-white/70 hover:border-white/40 hover:text-white"
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
+          <Reveal from="up">
+            <SectionHeading eyebrow="Fresh arrivals" title="Featured" accent="Vehicles" />
+          </Reveal>
+          <Reveal from="right" delay={150}>
+            <div className="flex flex-wrap gap-2" role="tablist">
+              {FILTERS.map((f) => (
+                <button
+                  key={f.key}
+                  role="tab"
+                  aria-selected={filter === f.key}
+                  onClick={() => setFilter(f.key)}
+                  className={`btn-shine border px-5 py-2 text-sm font-semibold uppercase tracking-wider transition-all duration-300 ${
+                    filter === f.key
+                      ? "border-brand bg-brand text-white"
+                      : "border-line text-white/70 hover:-translate-y-0.5 hover:border-white/40 hover:text-white"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </Reveal>
         </div>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((v) => (
-            <VehicleCard key={v.id} v={v} />
+          {/* Keyed by filter so cards animate in again on every tab change.
+              Wrappers are `grid` so the card fills the cell exactly as before. */}
+          {list.map((v, i) => (
+            <Reveal key={`${filter}-${v.id}`} from="up" delay={(i % 3) * 120} className="grid">
+              <div className="card-lift grid">
+                <VehicleCard v={v} />
+              </div>
+            </Reveal>
           ))}
         </div>
 
-        <div className="mt-12 flex justify-center">
+        <Reveal from="up" className="mt-12 flex justify-center">
           <Link
             href="/used-cars"
-            className="group inline-flex items-center gap-2 border-2 border-white px-8 py-3.5 font-display font-bold uppercase italic tracking-wider transition-colors hover:bg-white hover:text-black"
+            className="btn-shine group inline-flex items-center gap-2 border-2 border-white px-8 py-3.5 font-display font-bold uppercase italic tracking-wider transition-colors hover:bg-white hover:text-black"
           >
             View All Vehicles <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

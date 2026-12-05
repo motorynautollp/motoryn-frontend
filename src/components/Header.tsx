@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -48,6 +49,7 @@ const brandItems = (type: "car" | "bike", base: string, icon: LucideIcon): MenuI
 
 const NAV: NavEntry[] = [
   { label: "Home", href: "/" },
+  { label: "All Vehicles", href: "/vehicles" },
   {
     label: "Cars",
     columns: [
@@ -62,9 +64,9 @@ const NAV: NavEntry[] = [
       {
         heading: "By Budget",
         items: [
-          { label: "Under ₹5 Lakh", desc: "Smart city hatchbacks & sedans.", href: "/used-cars?budget=0-500000", icon: Wallet },
-          { label: "₹5 – 10 Lakh", desc: "Family SUVs and premium sedans.", href: "/used-cars?budget=500000-1000000", icon: Tag },
-          { label: "Above ₹25 Lakh", desc: "German luxury and sports cars.", href: "/premium-cars?budget=2500000-", icon: Gem },
+          { label: "Under ₹5 Lakh", desc: "Smart city hatchbacks & sedans.", href: "/used-cars?price=0-500000", icon: Wallet },
+          { label: "₹5 – 10 Lakh", desc: "Family SUVs and premium sedans.", href: "/used-cars?price=500000-1000000", icon: Tag },
+          { label: "Above ₹25 Lakh", desc: "German luxury and sports cars.", href: "/premium-cars?price=2500000-", icon: Gem },
         ],
       },
       { heading: "Popular Brands", items: brandItems("car", "/used-cars", BadgeCheck) },
@@ -92,9 +94,9 @@ const NAV: NavEntry[] = [
       {
         heading: "By Budget",
         items: [
-          { label: "Under ₹1 Lakh", desc: "Commuters and daily riders.", href: "/used-bikes?budget=0-100000", icon: Wallet },
-          { label: "₹1 – 5 Lakh", desc: "Cruisers, tourers and nakeds.", href: "/used-bikes?budget=100000-500000", icon: Tag },
-          { label: "Above ₹5 Lakh", desc: "Litre-class and track machines.", href: "/premium-bikes?budget=500000-", icon: Gauge },
+          { label: "Under ₹1 Lakh", desc: "Commuters and daily riders.", href: "/used-bikes?price=0-100000", icon: Wallet },
+          { label: "₹1 – 5 Lakh", desc: "Cruisers, tourers and nakeds.", href: "/used-bikes?price=100000-500000", icon: Tag },
+          { label: "Above ₹5 Lakh", desc: "Litre-class and track machines.", href: "/premium-bikes?price=500000-", icon: Gauge },
         ],
       },
       { heading: "Popular Brands", items: brandItems("bike", "/used-bikes", BadgeCheck) },
@@ -180,6 +182,15 @@ export default function Header() {
     closeTimer.current = setTimeout(() => setActive(null), 150);
   };
 
+  const pathname = usePathname();
+  const isCurrent = (n: NavEntry) =>
+    "columns" in n
+      ? n.columns.some((c) => c.items.some((it) => {
+          const p = it.href.split(/[?#]/)[0];
+          return p !== "/" && p.startsWith("/") && (pathname === p || pathname.startsWith(p + "/"));
+        }))
+      : pathname === n.href;
+
   const activeEntry = NAV.find((n) => n.label === active && "columns" in n) as
     | Extract<NavEntry, { columns: MenuColumn[] }>
     | undefined;
@@ -204,7 +215,7 @@ export default function Header() {
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">
-            {NAV.map((n, i) =>
+            {NAV.map((n) =>
               "columns" in n ? (
                 <button
                   key={n.label}
@@ -214,7 +225,7 @@ export default function Header() {
                   aria-expanded={active === n.label}
                   aria-haspopup="true"
                   className={`flex items-center gap-1 whitespace-nowrap rounded-md px-3.5 py-2 text-sm font-medium transition-colors ${
-                    active === n.label ? "bg-brand/15 text-brand" : "text-white/80 hover:bg-white/5 hover:text-white"
+                    active === n.label || isCurrent(n) ? "bg-brand/15 text-brand" : "text-white/80 hover:bg-white/5 hover:text-white"
                   }`}
                 >
                   {n.label}
@@ -228,7 +239,7 @@ export default function Header() {
                   href={n.href}
                   onMouseEnter={scheduleClose}
                   className={`whitespace-nowrap rounded-md px-3.5 py-2 text-sm font-medium transition-colors ${
-                    i === 0 ? "bg-brand/15 text-brand" : "text-white/80 hover:bg-white/5 hover:text-white"
+                    isCurrent(n) ? "bg-brand/15 text-brand" : "text-white/80 hover:bg-white/5 hover:text-white"
                   }`}
                 >
                   {n.label}

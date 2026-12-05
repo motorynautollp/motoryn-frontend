@@ -27,7 +27,7 @@ export default function HeroSearch() {
   };
 
   const fieldCls =
-    "h-12 w-full rounded-none border border-line bg-black/60 px-4 text-sm text-white outline-none transition-colors placeholder:text-white/40 focus:border-brand";
+    "field-glow h-12 w-full rounded-none border border-line bg-black/60 px-4 text-sm text-white outline-none placeholder:text-white/40";
 
   return (
     <div className="w-full max-w-4xl border border-line bg-surface/80 backdrop-blur-md">
@@ -45,12 +45,12 @@ export default function HeroSearch() {
               setTab(key);
               setBrand("");
             }}
-            className={`flex flex-1 items-center justify-center gap-2 py-3.5 font-display text-sm font-bold uppercase italic tracking-wider transition-colors sm:flex-none sm:px-8 ${
-              tab === key ? "bg-brand text-white" : "text-white/60 hover:text-white"
+            className={`group flex flex-1 items-center justify-center gap-2 py-3.5 font-display text-sm font-bold uppercase italic tracking-wider transition-all duration-300 sm:flex-none sm:px-8 ${
+              tab === key ? "bg-brand text-white" : "text-white/60 hover:bg-white/5 hover:text-white"
             }`}
             aria-pressed={tab === key}
           >
-            <Icon className="h-4 w-4" /> {label}
+            <Icon className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" /> {label}
           </button>
         ))}
         <div className="ml-auto hidden items-center gap-1 pr-3 sm:flex">
@@ -63,15 +63,22 @@ export default function HeroSearch() {
                 segment === s ? "text-white" : "text-white/45 hover:text-white/80"
               }`}
             >
-              <span className={segment === s ? "border-b-2 border-brand pb-1" : ""}>{s}</span>
+              <span className="relative pb-1">
+                {s}
+                <span
+                  className={`absolute inset-x-0 -bottom-0.5 h-0.5 origin-left bg-brand transition-transform duration-300 ${
+                    segment === s ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+              </span>
             </button>
           ))}
         </div>
       </div>
 
       <form onSubmit={onSubmit} className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto]">
-        <div className="relative sm:col-span-2 lg:col-span-1">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
+        <div className="group/search relative sm:col-span-2 lg:col-span-1">
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40 transition-colors group-focus-within/search:text-brand" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -107,9 +114,9 @@ export default function HeroSearch() {
         </select>
         <button
           type="submit"
-          className="flex h-12 items-center justify-center gap-2 bg-brand px-8 font-display font-bold uppercase italic tracking-wider text-white transition-colors hover:bg-brand-hover sm:col-span-2 lg:col-span-1"
+          className="btn-shine btn-glow group flex h-12 items-center justify-center gap-2 bg-brand px-8 font-display font-bold uppercase italic tracking-wider text-white hover:bg-brand-hover sm:col-span-2 lg:col-span-1"
         >
-          <Search className="h-4 w-4" /> Search
+          <Search className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" /> Search
         </button>
       </form>
     </div>

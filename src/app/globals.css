@@ -59,3 +59,189 @@ select {
   background-repeat: no-repeat;
   background-position: right 0.9rem center;
 }
+
+/* ------------------------------------------------------------------
+   Hero motion: keyframes + reusable classes.
+   Stagger entrances with style={{ "--d": "200ms" }}.
+   All motion is switched off for users who prefer reduced motion.
+------------------------------------------------------------------- */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translate3d(0, 28px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-right {
+  from { opacity: 0; transform: translate3d(-40px, 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ken-burns {
+  from { transform: scale(1.12) translate3d(-1.5%, 0, 0); }
+  to   { transform: scale(1) translate3d(0, 0, 0); }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.55; transform: rotate(12deg) scale(1); }
+  50%      { opacity: 1;    transform: rotate(12deg) scale(1.15); }
+}
+@keyframes streak {
+  0%, 100% { transform: translateX(0) skewX(-30deg); opacity: 0.6; }
+  50%      { transform: translateX(-40px) skewX(-30deg); opacity: 1; }
+}
+@keyframes shine {
+  from { transform: translateX(-120%) skewX(-25deg); }
+  to   { transform: translateX(320%) skewX(-25deg); }
+}
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+@keyframes line-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Entrance animations */
+.animate-fade-up,
+.animate-fade-in,
+.animate-slide-right,
+.animate-line-grow {
+  animation-duration: 0.9s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  animation-delay: var(--d, 0ms);
+}
+.animate-fade-up     { animation-name: fade-up; }
+.animate-fade-in     { animation-name: fade-in; }
+.animate-slide-right { animation-name: slide-right; }
+.animate-line-grow   { animation-name: line-grow; transform-origin: left; }
+
+/* Ambient motion */
+.animate-ken-burns  { animation: ken-burns 14s ease-out both; }
+.animate-glow-pulse { animation: glow-pulse 6s ease-in-out infinite; }
+.animate-streak     { animation: streak 5s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+
+/* Animated red gradient text */
+.text-gradient-brand {
+  background: linear-gradient(100deg, #e31b23 0%, #ff5a5f 35%, #e31b23 60%, #ff2e36 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 6s ease-in-out infinite;
+}
+
+/* Glossy sheen that sweeps across a button on hover */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-120%) skewX(-25deg);
+  pointer-events: none;
+}
+.btn-shine:hover::after { animation: shine 0.8s ease-out; }
+
+/* Red glow + slight rise on hover (uses `translate` so it never fights transform animations) */
+.btn-glow {
+  transition: box-shadow 0.3s ease, background-color 0.2s ease, translate 0.2s ease;
+}
+.btn-glow:hover {
+  box-shadow: 0 10px 40px -8px rgba(227, 27, 35, 0.7);
+  translate: 0 -2px;
+}
+
+/* Scroll reveal (used with <Reveal>). Content only starts hidden when
+   scripting is on, so it never stays invisible without JavaScript. */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal-up    { transform: translate3d(0, 40px, 0); }
+  .reveal-left  { transform: translate3d(-48px, 0, 0); }
+  .reveal-right { transform: translate3d(48px, 0, 0); }
+  .reveal-zoom  { transform: scale(0.94); }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  /* "grow": always visible, only scales up to full size on arrival */
+  .reveal-grow {
+    opacity: 1;
+    transform: scale(0.88);
+    transition-duration: 0.8s;
+  }
+
+  /* Heading speed line draws itself in once revealed */
+  .reveal .speed-line { width: 0; opacity: 0; }
+  .reveal.is-visible .speed-line {
+    animation: speed-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  }
+}
+@keyframes speed-grow {
+  from { width: 0; opacity: 0; }
+  to   { width: 64px; opacity: 1; }
+}
+
+/* Red focus glow for form fields */
+.field-glow {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.field-glow:hover { border-color: rgba(255, 255, 255, 0.25); }
+.field-glow:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(227, 27, 35, 0.18);
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Card that lifts on hover with a dark (non-coloured) shadow.
+   Uses `translate` so it never fights reveal/transform animations. */
+.card-lift {
+  transition:
+    translate 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease,
+    border-color 0.3s ease;
+}
+.card-lift:hover {
+  translate: 0 -8px;
+  box-shadow: 0 28px 50px -20px rgba(0, 0, 0, 0.9);
+}
+
+/* Thin corner brackets that slide in on hover */
+.corner-accent::before,
+.corner-accent::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  border-color: var(--brand);
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+}
+.corner-accent::before { top: 10px; left: 10px; border-top: 2px solid; border-left: 2px solid; transform: translate(6px, 6px); }
+.corner-accent::after  { bottom: 14px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; transform: translate(-6px, -6px); }
+.corner-accent:hover::before,
+.corner-accent:hover::after { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}

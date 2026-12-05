@@ -21,7 +21,7 @@ export default function CallToAction() {
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
-              href="/used-cars"
+              href="/vehicles"
               className="inline-flex w-full items-center justify-center gap-2 bg-brand px-7 py-4 font-display font-bold uppercase italic tracking-wider text-white transition-colors hover:bg-brand-hover sm:w-auto"
             >
               Browse Vehicles <ArrowRight className="h-4 w-4" />

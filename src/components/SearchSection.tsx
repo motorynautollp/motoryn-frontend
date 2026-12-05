@@ -1,5 +1,7 @@
 import HeroSearch from "./HeroSearch";
 import SectionHeading from "./SectionHeading";
+import Reveal from "./Reveal";
+import CountUp from "./CountUp";
 
 const STATS = [
   { value: "250+", label: "Vehicles Listed" },
@@ -9,26 +11,32 @@ const STATS = [
 
 export default function SearchSection() {
   return (
-    <section id="search" className="relative border-y border-line bg-surface/40">
+    <section id="search" className="relative isolate overflow-hidden border-y border-line bg-surface/40">
       <div className="mx-auto flex max-w-7xl flex-col items-center px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-        <SectionHeading
-          center
+        <Reveal from="up">
+          <SectionHeading
+            center
           eyebrow="Quick search"
           title="Find Your Next"
           accent="Vehicle"
-          subtitle="Pick cars or bikes, choose used or premium, and narrow it down by brand and budget."
-        />
+            subtitle="Pick cars or bikes, choose used or premium, and narrow it down by brand and budget."
+          />
+        </Reveal>
 
-        <div className="mt-12 flex w-full justify-center">
+        <Reveal from="zoom" delay={150} className="mt-12 flex w-full justify-center">
           <HeroSearch />
-        </div>
+        </Reveal>
 
         <dl className="mt-14 grid w-full max-w-3xl grid-cols-3 gap-6 border-t border-line pt-10 text-center">
-          {STATS.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse">
-              <dt className="mt-1 text-xs uppercase tracking-wider text-muted">{s.label}</dt>
-              <dd className="font-display text-3xl font-extrabold italic sm:text-4xl">{s.value}</dd>
-            </div>
+          {STATS.map((s, i) => (
+            <Reveal key={s.label} from="up" delay={250 + i * 120} className="group flex flex-col-reverse">
+              <dt className="mt-1 text-xs uppercase tracking-wider text-muted transition-colors group-hover:text-white">
+                {s.label}
+              </dt>
+              <dd className="font-display text-3xl font-extrabold italic transition-colors duration-300 group-hover:text-brand sm:text-4xl">
+                <CountUp value={s.value} />
+              </dd>
+            </Reveal>
           ))}
         </dl>
       </div>
