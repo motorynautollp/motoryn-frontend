@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Banknote, ClipboardList, PhoneCall } from "lucide-react";
 import { img } from "@/lib/data";
+import Reveal from "./Reveal";
 
 const STEPS = [
   { Icon: ClipboardList, title: "Share Details", text: "Tell us about your car or bike and upload a few photos." },
@@ -25,10 +26,10 @@ export default function SellSection() {
 
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-28">
         <div className="hidden lg:block" />
-        <div>
+        <Reveal from="right">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-brand">Sell your vehicle</p>
           <h2 className="font-display text-3xl font-extrabold uppercase italic leading-tight sm:text-4xl lg:text-5xl">
-            Ready to Sell Your <span className="text-brand">Car or Bike?</span>
+            Ready to Sell Your <span className="text-gradient-brand pr-1">Car or Bike?</span>
           </h2>
           <div className="speed-line mt-5" />
           <p className="mt-5 max-w-lg text-white/70">
@@ -38,30 +39,38 @@ export default function SellSection() {
 
           <ol className="mt-10 space-y-6">
             {STEPS.map(({ Icon, title, text }, i) => (
-              <li key={title} className="flex gap-5">
-                <div className="relative flex h-12 w-12 shrink-0 items-center justify-center bg-brand text-white">
-                  <Icon className="h-5 w-5" />
+              <Reveal
+                as="li"
+                key={title}
+                from="right"
+                delay={250 + i * 150}
+                className="group flex cursor-default gap-5"
+              >
+                <div className="relative flex h-12 w-12 shrink-0 items-center justify-center bg-brand text-white transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-3">
+                  <Icon className="h-5 w-5 transition-transform duration-500 group-hover:scale-110" />
                   <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center bg-white text-[10px] font-bold text-black">
                     {i + 1}
                   </span>
                 </div>
-                <div>
-                  <h3 className="font-display text-lg font-bold uppercase italic">{title}</h3>
-                  <p className="text-sm text-muted">{text}</p>
+                <div className="transition-transform duration-300 group-hover:translate-x-1">
+                  <h3 className="font-display text-lg font-bold uppercase italic transition-colors group-hover:text-brand">
+                    {title}
+                  </h3>
+                  <p className="text-sm text-muted transition-colors group-hover:text-white/70">{text}</p>
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ol>
 
           <Link
             href="/sell-your-vehicle"
-            className="skew-btn group mt-10 inline-flex bg-brand px-8 py-4 font-display font-bold uppercase italic tracking-wider text-white transition-colors hover:bg-brand-hover"
+            className="skew-btn btn-shine group mt-10 inline-flex bg-brand px-8 py-4 font-display font-bold uppercase italic tracking-wider text-white transition-colors hover:bg-brand-hover"
           >
             <span className="flex items-center gap-2">
               List Your Vehicle <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </span>
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

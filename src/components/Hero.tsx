@@ -31,6 +31,12 @@ export default function Hero() {
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
+          <p
+            className="animate-slide-right mb-5 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-white/70"
+            style={d(100)}
+          >
+            <span className="animate-line-grow h-px w-10 bg-brand" style={d(300)} /> Cars · Bikes · Premium Collection
+          </p>
           <h1 className="font-display text-4xl font-black uppercase italic leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
             <span className="animate-fade-up block" style={d(200)}>
               Find Your Perfect <span className="text-gradient-brand pr-2">Drive.</span>
@@ -40,7 +46,7 @@ export default function Hero() {
             </span>
           </h1>
           <p
-            className="animate-fade-up mt-6 max-w-xl text-justify text-base leading-relaxed text-white/70 [text-align-last:left] sm:text-lg"
+            className="animate-fade-up mt-6 max-w-2xl text-justify text-sm leading-relaxed text-white/70 [text-align-last:left] sm:text-base"
             style={d(500)}
           >
             Motoryn is your destination for quality pre-owned cars and bikes, plus a handpicked collection of premium

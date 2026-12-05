@@ -48,11 +48,12 @@ export default function WhyChoose() {
         />
       </Reveal>
 
-      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {/* joined grid, no gaps: outer top/left border + each card's right/bottom border form the divider lines */}
+      <div className="mt-14 grid border-l border-t border-line sm:grid-cols-2 lg:grid-cols-3">
         {REASONS.map(({ Icon, title, text }, i) => (
-          // cards are always visible; they only grow to full size when the section is reached
-          <Reveal key={title} from="grow" delay={(i % 3) * 100} className="grid">
-            <div className="group relative overflow-hidden border border-line p-8 transition-colors duration-500 hover:border-brand/50">
+          // cards are always visible; each row grows to full size together as it is reached
+          <Reveal key={title} from="grow" className="grid">
+            <div className="group relative overflow-hidden border-b border-r border-line p-8">
               {/* red line that sweeps across the top on hover */}
               <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-brand transition-transform duration-500 group-hover:scale-x-100" />
               <span className="absolute right-6 top-6 font-display text-5xl font-black italic text-white/5 transition-all duration-500 group-hover:-translate-y-1 group-hover:text-brand/15">

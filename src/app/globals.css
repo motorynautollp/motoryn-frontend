@@ -235,6 +235,14 @@ select {
 .corner-accent:hover::before,
 .corner-accent:hover::after { opacity: 1; transform: none; }
 
+/* Small phone-ring wiggle on the icon when its .group parent is hovered */
+@keyframes ring {
+  0%, 100% { transform: rotate(0); }
+  20%, 60% { transform: rotate(-14deg); }
+  40%, 80% { transform: rotate(14deg); }
+}
+.group:hover .icon-ring { animation: ring 0.6s ease-in-out; }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -244,4 +252,24 @@ select {
     transition-duration: 0.01ms !important;
   }
   .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* Native dropdowns that remain (e.g. homepage search): dark menu instead of the grey OS default */
+:root {
+  color-scheme: dark;
+}
+select option {
+  background-color: #000;
+  color: #fff;
+}
+select option:checked {
+  background-color: var(--brand);
+  color: #fff;
+}
+
+/* Paragraphs: justified with the last line on the left, site-wide.
+   Centred or right-aligned text (headings blocks, CTAs, empty states) keeps its alignment. */
+p:not(:where(.text-center, .text-center *, .text-right, .text-right *)) {
+  text-align: justify;
+  text-align-last: left;
 }

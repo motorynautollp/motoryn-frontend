@@ -14,14 +14,14 @@ export default function Categories() {
         </Reveal>
         <Reveal from="right" delay={150}>
           <p className="max-w-sm text-muted">
-            From everyday commuters to head-turning supercars, explore four collections built around how you drive.
+            From daily commuters to supercars, four collections in one place.
           </p>
         </Reveal>
       </div>
 
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {CATEGORIES.map((c, i) => (
-          <Reveal key={c.title} from="up" delay={i * 120}>
+        {CATEGORIES.map((c) => (
+          <Reveal key={c.title} from="up">
             <Link
               href={c.href}
               className="card-lift corner-accent group relative flex aspect-[3/4] flex-col justify-end overflow-hidden border border-line bg-surface hover:border-white/25"

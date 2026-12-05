@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Bike, Car, Search } from "lucide-react";
 import { BRANDS, BUDGETS } from "@/lib/data";
+import Select from "@/components/ui/Select";
 
 type Tab = "car" | "bike";
 
@@ -87,31 +88,28 @@ export default function HeroSearch() {
             aria-label="Search"
           />
         </div>
-        <select value={brand} onChange={(e) => setBrand(e.target.value)} className={fieldCls} aria-label="Brand">
-          <option value="">All Brands</option>
-          {BRANDS[tab].map((b) => (
-            <option key={b} value={b}>
-              {b}
-            </option>
-          ))}
-        </select>
-        <select value={budget} onChange={(e) => setBudget(e.target.value)} className={fieldCls} aria-label="Budget">
-          <option value="">Any Budget</option>
-          {BUDGETS.map((b) => (
-            <option key={b.value} value={b.value}>
-              {b.label}
-            </option>
-          ))}
-        </select>
-        <select
+        <Select
+          value={brand}
+          onChange={setBrand}
+          options={[{ value: "", label: "All Brands" }, ...BRANDS[tab].map((b) => ({ value: b, label: b }))]}
+          ariaLabel="Brand"
+        />
+        <Select
+          value={budget}
+          onChange={setBudget}
+          options={[{ value: "", label: "Any Budget" }, ...BUDGETS.map((b) => ({ value: b.value, label: b.label }))]}
+          ariaLabel="Budget"
+        />
+        <Select
           value={segment}
-          onChange={(e) => setSegment(e.target.value as "used" | "premium")}
-          className={`${fieldCls} sm:hidden`}
-          aria-label="Segment"
-        >
-          <option value="used">Used</option>
-          <option value="premium">Premium</option>
-        </select>
+          onChange={(v) => setSegment(v as "used" | "premium")}
+          options={[
+            { value: "used", label: "Used" },
+            { value: "premium", label: "Premium" },
+          ]}
+          ariaLabel="Category"
+          className="sm:hidden"
+        />
         <button
           type="submit"
           className="btn-shine btn-glow group flex h-12 items-center justify-center gap-2 bg-brand px-8 font-display font-bold uppercase italic tracking-wider text-white hover:bg-brand-hover sm:col-span-2 lg:col-span-1"

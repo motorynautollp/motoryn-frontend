@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import type { Vehicle } from "@/lib/data";
 import { applyFilters, CC_BUCKETS, ccBucket, facet, type Filters } from "@/lib/filters";
+import Select from "@/components/ui/Select";
 
 /* Simple, preset-based filters. Vehicle type and category live in the tabs above the results. */
 
@@ -119,19 +120,13 @@ export default function FilterPanel({
       )}
 
       <Group title="City">
-        <select
+        <Select
           value={filters.locations.length === 1 ? filters.locations[0] : ""}
-          onChange={(e) => update({ locations: e.target.value ? [e.target.value] : [] })}
-          aria-label="City"
-          className="h-10 w-full border border-line bg-black px-3 text-sm text-white outline-none focus:border-brand"
-        >
-          <option value="">All cities</option>
-          {cities.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </select>
+          onChange={(v) => update({ locations: v ? [v] : [] })}
+          options={[{ value: "", label: "All cities" }, ...cities.map((c) => ({ value: c, label: c }))]}
+          ariaLabel="City"
+          buttonClassName="h-10"
+        />
       </Group>
     </div>
   );

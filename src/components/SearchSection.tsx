@@ -11,7 +11,7 @@ const STATS = [
 
 export default function SearchSection() {
   return (
-    <section id="search" className="relative isolate overflow-hidden border-y border-line bg-surface/40">
+    <section id="search" className="relative isolate overflow-x-clip border-y border-line bg-surface/40">
       <div className="mx-auto flex max-w-7xl flex-col items-center px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <Reveal from="up">
           <SectionHeading
@@ -28,8 +28,8 @@ export default function SearchSection() {
         </Reveal>
 
         <dl className="mt-14 grid w-full max-w-3xl grid-cols-3 gap-6 border-t border-line pt-10 text-center">
-          {STATS.map((s, i) => (
-            <Reveal key={s.label} from="up" delay={250 + i * 120} className="group flex flex-col-reverse">
+          {STATS.map((s) => (
+            <Reveal key={s.label} from="up" delay={250} className="group flex flex-col-reverse">
               <dt className="mt-1 text-xs uppercase tracking-wider text-muted transition-colors group-hover:text-white">
                 {s.label}
               </dt>

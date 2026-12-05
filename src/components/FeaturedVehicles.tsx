@@ -54,8 +54,8 @@ export default function FeaturedVehicles() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {/* Keyed by filter so cards animate in again on every tab change.
               Wrappers are `grid` so the card fills the cell exactly as before. */}
-          {list.map((v, i) => (
-            <Reveal key={`${filter}-${v.id}`} from="up" delay={(i % 3) * 120} className="grid">
+          {list.map((v) => (
+            <Reveal key={`${filter}-${v.id}`} from="up" className="grid">
               <div className="card-lift grid">
                 <VehicleCard v={v} />
               </div>

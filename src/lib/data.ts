@@ -94,7 +94,19 @@ export const CONTACT = {
   whatsapp: "https://wa.me/919876543210",
   email: "hello@motoryn.com",
   address: "Motoryn Showroom, Main Road, Your City",
+  // Placeholder hours: replace with the real showroom timings
+  hours: [
+    { days: "Monday to Saturday", time: "10:00 AM to 8:00 PM" },
+    { days: "Sunday", time: "11:00 AM to 5:00 PM" },
+  ],
 };
+
+export const mapsUrl = (address = CONTACT.address) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+
+/** Keyless Google Maps embed for an <iframe>. */
+export const mapsEmbedUrl = (address = CONTACT.address) =>
+  `https://www.google.com/maps?q=${encodeURIComponent(address)}&z=15&output=embed`;
 
 export function formatPrice(inr: number) {
   if (inr >= 10000000) return `₹${(inr / 10000000).toFixed(2).replace(/\.?0+$/, "")} Cr`;

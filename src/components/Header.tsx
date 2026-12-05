@@ -183,12 +183,19 @@ export default function Header() {
   };
 
   const pathname = usePathname();
+  // Exactly one item is highlighted: a plain link when its page is open, otherwise the menu
+  // whose own section is open. Shortcuts inside a menu to a page that has its own top-level
+  // link (e.g. "Sell Your Car" -> /sell-your-vehicle) do not highlight that menu.
+  const topLevelPaths = NAV.filter((n) => !("columns" in n)).map((n) => (n as { href: string }).href);
   const isCurrent = (n: NavEntry) =>
     "columns" in n
-      ? n.columns.some((c) => c.items.some((it) => {
-          const p = it.href.split(/[?#]/)[0];
-          return p !== "/" && p.startsWith("/") && (pathname === p || pathname.startsWith(p + "/"));
-        }))
+      ? !topLevelPaths.includes(pathname) &&
+        n.columns.some((c) =>
+          c.items.some((it) => {
+            const p = it.href.split(/[?#]/)[0];
+            return p !== "/" && p.startsWith("/") && !topLevelPaths.includes(p) && (pathname === p || pathname.startsWith(p + "/"));
+          }),
+        )
       : pathname === n.href;
 
   const activeEntry = NAV.find((n) => n.label === active && "columns" in n) as
@@ -197,8 +204,8 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || active ? "border-b border-line bg-black/90 backdrop-blur-md" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter] duration-300 ${
+        scrolled || active ? "bg-black/90 backdrop-blur-md" : "bg-transparent"
       }`}
     >
       <div ref={navRef} onMouseLeave={scheduleClose}>

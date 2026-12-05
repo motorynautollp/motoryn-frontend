@@ -4,6 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpDown, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import FilterPanel from "./FilterPanel";
+import Select from "@/components/ui/Select";
 import VehicleCard from "@/components/VehicleCard";
 import type { Vehicle } from "@/lib/data";
 import {
@@ -174,21 +175,14 @@ export default function ListingBrowser({ items, noun }: { items: Vehicle[]; noun
                 <SlidersHorizontal className="h-4 w-4 text-brand" /> Filters
                 {active > 0 && <span className="bg-brand px-1.5 text-xs">{active}</span>}
               </button>
-              <label className="relative flex-1 sm:w-56 sm:flex-none">
-                <span className="sr-only">Sort by</span>
-                <ArrowUpDown className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand" />
-                <select
-                  value={filters.sort}
-                  onChange={(e) => update({ sort: e.target.value as SortKey })}
-                  className="h-12 w-full border border-line bg-surface pl-10 pr-8 text-sm text-white outline-none focus:border-brand"
-                >
-                  {SORT_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>
-                      {o.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <Select
+                value={filters.sort}
+                onChange={(v) => update({ sort: v as SortKey })}
+                options={SORT_OPTIONS}
+                ariaLabel="Sort by"
+                icon={<ArrowUpDown className="h-4 w-4 shrink-0 text-brand" />}
+                className="flex-1 sm:w-56 sm:flex-none"
+              />
             </div>
           </div>
 
