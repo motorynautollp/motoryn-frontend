@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SafeImage";
 import Link from "next/link";
 import { ArrowUpRight, Clock } from "lucide-react";
 import { formatPostDate, readingMinutes, type BlogPost } from "@/lib/blog";

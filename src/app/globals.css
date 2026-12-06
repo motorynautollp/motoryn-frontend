@@ -165,21 +165,23 @@ select {
   .reveal {
     opacity: 0;
     transition:
-      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.6s ease-out,
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--d, 0ms);
+    will-change: opacity, transform;
   }
-  .reveal-up    { transform: translate3d(0, 40px, 0); }
-  .reveal-left  { transform: translate3d(-48px, 0, 0); }
-  .reveal-right { transform: translate3d(48px, 0, 0); }
-  .reveal-zoom  { transform: scale(0.94); }
-  .reveal.is-visible { opacity: 1; transform: none; }
+  /* Short travel distances keep the motion soft rather than jumpy */
+  .reveal-up    { transform: translate3d(0, 24px, 0); }
+  .reveal-left  { transform: translate3d(-28px, 0, 0); }
+  .reveal-right { transform: translate3d(28px, 0, 0); }
+  .reveal-zoom  { transform: scale(0.97); }
+  .reveal.is-visible { opacity: 1; transform: none; will-change: auto; }
 
   /* "grow": always visible, only scales up to full size on arrival */
   .reveal-grow {
     opacity: 1;
-    transform: scale(0.88);
-    transition-duration: 0.8s;
+    transform: scale(0.95);
+    transition-duration: 0.7s;
   }
 
   /* Heading speed line draws itself in once revealed */
@@ -303,3 +305,32 @@ body {
 .animate-float-y { animation: float-y 4s ease-in-out infinite; animation-delay: var(--d, 0ms); }
 .animate-dash-flow { animation: dash-flow 1.2s linear infinite; }
 .animate-ring-pulse { animation: ring-pulse 3s ease-in-out infinite; }
+
+/* Brand logo strip (search section) */
+@keyframes brand-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-brand-marquee {
+  animation: brand-marquee 40s linear infinite;
+}
+
+/* Photo loading: shimmer placeholder, then a short fade-in (see SafeImage) */
+.img-skeleton {
+  background: linear-gradient(100deg, #0d0d0d 30%, #1c1c1c 50%, #0d0d0d 70%);
+  background-size: 300% 100%;
+  animation: img-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes img-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+.img-fade-in {
+  animation: img-fade-in 0.5s ease-out;
+}
+@keyframes img-fade-in {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .img-skeleton, .img-fade-in { animation: none; }
+}

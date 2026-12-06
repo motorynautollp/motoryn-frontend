@@ -11,6 +11,9 @@ const CATEGORY_ROUTES = [
 
 const nextConfig: NextConfig = {
   images: {
+    // photos are resized by Unsplash's CDN (see src/lib/imageLoader.ts)
+    loader: "custom",
+    loaderFile: "./src/lib/imageLoader.ts",
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
   async redirects() {

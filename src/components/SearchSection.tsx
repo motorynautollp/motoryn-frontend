@@ -2,6 +2,7 @@ import HeroSearch from "./HeroSearch";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import CountUp from "./CountUp";
+import BrandStrip from "./BrandStrip";
 
 const STATS = [
   { value: "250+", label: "Vehicles Listed" },
@@ -25,6 +26,10 @@ export default function SearchSection() {
 
         <Reveal from="zoom" delay={150} className="mt-12 flex w-full justify-center">
           <HeroSearch />
+        </Reveal>
+
+        <Reveal from="up" delay={200} className="mt-14 w-full max-w-5xl">
+          <BrandStrip />
         </Reveal>
 
         <dl className="mt-14 grid w-full max-w-3xl grid-cols-3 gap-6 border-t border-line pt-10 text-center">

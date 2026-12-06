@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SafeImage";
 import Link from "next/link";
 import { ArrowRight, Banknote, ClipboardList, PhoneCall } from "lucide-react";
 import { img } from "@/lib/data";
@@ -20,6 +20,7 @@ export default function SellSection() {
           alt=""
           fill
           sizes="100vw"
+          loading="eager"
           className="object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-gradient-to-l from-black via-black/90 to-black/40" />

@@ -10,8 +10,8 @@ type Tab = "car" | "bike";
 
 export default function HeroSearch() {
   const router = useRouter();
-  const [tab, setTab] = useState<Tab>("car");
-  const [segment, setSegment] = useState<"used" | "premium">("used");
+  const [tab, setTab] = useState<Tab>("bike");
+  const [segment, setSegment] = useState<"used" | "premium">("premium");
   const [brand, setBrand] = useState("");
   const [budget, setBudget] = useState("");
   const [query, setQuery] = useState("");
@@ -31,12 +31,12 @@ export default function HeroSearch() {
     "field-glow h-12 w-full rounded-none border border-line bg-black/60 px-4 text-sm text-white outline-none placeholder:text-white/40";
 
   return (
-    <div className="w-full max-w-4xl border border-line bg-surface/80 backdrop-blur-md">
+    <div className="w-full max-w-6xl border border-line bg-surface/80 backdrop-blur-md">
       <div className="flex border-b border-line">
         {(
           [
-            { key: "car", label: "Cars", Icon: Car },
             { key: "bike", label: "Bikes", Icon: Bike },
+            { key: "car", label: "Cars", Icon: Car },
           ] as const
         ).map(({ key, label, Icon }) => (
           <button
@@ -55,7 +55,7 @@ export default function HeroSearch() {
           </button>
         ))}
         <div className="ml-auto hidden items-center gap-1 pr-3 sm:flex">
-          {(["used", "premium"] as const).map((s) => (
+          {(["premium", "used"] as const).map((s) => (
             <button
               key={s}
               type="button"
@@ -104,8 +104,8 @@ export default function HeroSearch() {
           value={segment}
           onChange={(v) => setSegment(v as "used" | "premium")}
           options={[
-            { value: "used", label: "Used" },
             { value: "premium", label: "Premium" },
+            { value: "used", label: "Used" },
           ]}
           ariaLabel="Category"
           className="sm:hidden"

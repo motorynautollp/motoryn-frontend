@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SafeImage";
 import Link from "next/link";
 import { ArrowUpRight, Crown } from "lucide-react";
 import SectionHeading from "./SectionHeading";
@@ -31,6 +31,7 @@ export default function Categories() {
                 alt={c.title}
                 fill
                 sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
+                loading="eager"
                 className="object-cover grayscale-[35%] transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent transition-opacity duration-500 group-hover:opacity-80" />

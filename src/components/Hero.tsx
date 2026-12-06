@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/SafeImage";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { img } from "@/lib/data";
@@ -35,7 +35,7 @@ export default function Hero() {
             className="animate-slide-right mb-5 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-white/70"
             style={d(100)}
           >
-            <span className="animate-line-grow h-px w-10 bg-brand" style={d(300)} /> Cars · Bikes · Premium Collection
+            <span className="animate-line-grow h-px w-10 bg-brand" style={d(300)} /> Premium Collection
           </p>
           <h1 className="font-display text-4xl font-black uppercase italic leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
             <span className="animate-fade-up block" style={d(200)}>

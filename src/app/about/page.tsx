@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/ui/SafeImage";
 import Link from "next/link";
 import { ArrowUpRight, Bike, Car, Crown, Eye, HeartHandshake, KeyRound, MessageCircle, Search, ShieldCheck, Zap } from "lucide-react";
 import Header from "@/components/Header";

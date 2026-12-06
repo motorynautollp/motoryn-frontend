@@ -57,7 +57,7 @@ export default function FeaturedVehicles() {
           {list.map((v) => (
             <Reveal key={`${filter}-${v.id}`} from="up" className="grid">
               <div className="card-lift grid">
-                <VehicleCard v={v} />
+                <VehicleCard v={v} eager />
               </div>
             </Reveal>
           ))}

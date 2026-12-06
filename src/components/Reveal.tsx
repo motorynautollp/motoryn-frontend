@@ -19,14 +19,17 @@ export default function Reveal({ children, from = "up", delay = 0, className = "
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Starts a little before the element reaches the screen, so on a fast scroll it is
+    // already appearing instead of leaving an empty black gap. Anything the page has
+    // already scrolled past (fast scroll, jump links) is shown straight away.
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
           el.classList.add("is-visible");
           io.disconnect();
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.15 },
+      { rootMargin: "0px 0px 15% 0px", threshold: 0 },
     );
     io.observe(el);
     return () => io.disconnect();

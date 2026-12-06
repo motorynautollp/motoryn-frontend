@@ -1,10 +1,11 @@
-import Image from "next/image";
+import Image from "@/components/ui/SafeImage";
 import Link from "next/link";
 import { Calendar, ClipboardCheck, Cog, Fuel, Gauge, MapPin, User, Zap } from "lucide-react";
 import { formatKm, formatPrice, type Vehicle } from "@/lib/data";
 
 /** `detailed` adds ownership, registration year and a short description (used on listing pages). */
-export default function VehicleCard({ v, detailed = false }: { v: Vehicle; detailed?: boolean }) {
+/** `eager` loads the photo with the page instead of when scrolled to (used for the few homepage cards). */
+export default function VehicleCard({ v, detailed = false, eager = false }: { v: Vehicle; detailed?: boolean; eager?: boolean }) {
   const href = `/${v.segment}-${v.type === "car" ? "cars" : "bikes"}/${v.slug}`;
   const specs =
     v.type === "car"
@@ -38,6 +39,7 @@ export default function VehicleCard({ v, detailed = false }: { v: Vehicle; detai
           alt={`${v.year} ${v.brand} ${v.model}`}
           fill
           sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+          loading={eager ? "eager" : "lazy"}
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 to-transparent" />
