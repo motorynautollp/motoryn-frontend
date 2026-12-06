@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
-import { Inter, Saira } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const saira = Saira({
+// Fonts are stored in the project (src/app/fonts) instead of being downloaded from
+// Google Fonts during every build, which made Vercel builds fail when that download failed.
+const inter = localFont({
+  variable: "--font-inter",
+  src: [{ path: "./fonts/Inter-Variable.woff2", weight: "100 900", style: "normal" }],
+  display: "swap",
+});
+const saira = localFont({
   variable: "--font-saira",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fonts/Saira-Variable.woff2", weight: "500 900", style: "normal" },
+    { path: "./fonts/Saira-Italic-Variable.woff2", weight: "500 900", style: "italic" },
+  ],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
